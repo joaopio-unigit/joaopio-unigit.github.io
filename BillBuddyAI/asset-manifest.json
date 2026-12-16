@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/BillBuddyAI/static/css/main.2d8aa8f5.css",
+    "main.js": "/BillBuddyAI/static/js/main.347d241c.js",
+    "static/js/453.9cbad50b.chunk.js": "/BillBuddyAI/static/js/453.9cbad50b.chunk.js",
+    "index.html": "/BillBuddyAI/index.html",
+    "main.2d8aa8f5.css.map": "/BillBuddyAI/static/css/main.2d8aa8f5.css.map",
+    "main.347d241c.js.map": "/BillBuddyAI/static/js/main.347d241c.js.map",
+    "453.9cbad50b.chunk.js.map": "/BillBuddyAI/static/js/453.9cbad50b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.2d8aa8f5.css",
+    "static/js/main.347d241c.js"
+  ]
+}
