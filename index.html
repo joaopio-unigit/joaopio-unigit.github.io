@@ -23,7 +23,7 @@
       height: 100dvh;
       overflow: hidden;
       margin: 0;
-      padding: clamp(16px, 3vh, 28px) clamp(18px, 4vw, 48px);
+      padding: clamp(10px, 2vh, 24px) clamp(12px, 4vw, 48px);
       background: #fafafa;
       color: #333;
       font-family: Inter, sans-serif;
@@ -35,7 +35,7 @@
       height: 100%;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(28px, 4vh, 42px);
+      gap: clamp(10px, 2vh, 32px);
       margin: 0 auto;
     }
 
@@ -45,7 +45,7 @@
     }
 
     h1 {
-      margin: 0 0 16px;
+      margin: 0 0 clamp(6px, 1.5vh, 16px);
       color: #333;
       font-size: clamp(1rem, 2.2vw, 2rem);
       line-height: 1.15;
@@ -56,28 +56,30 @@
       max-width: 58ch;
       margin: 0 auto;
       color: #555;
-      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
-      line-height: 1.7;
+      font-size: clamp(0.78rem, 1.3vw, 1.05rem);
+      line-height: 1.4;
     }
 
     header p + p {
-      margin-top: 16px;
+      margin-top: clamp(4px, 1vh, 12px);
     }
 
     .project-area {
       display: grid;
       width: 100%;
-      place-items: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 24px);
+      place-items: stretch;
     }
 
     .project-card {
       display: flex;
-      width: min(100%, 360px, calc(100dvh - 250px));
+      width: min(100%, 300px, calc(50dvh - 64px));
       aspect-ratio: 1;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: clamp(20px, 3vh, 32px);
+      padding: clamp(8px, 1.5vh, 24px);
       border: 1px solid #e4e8ef;
       border-radius: 12px;
       background: #fff;
@@ -108,7 +110,7 @@
 
     .project-card h2 {
       margin: 14px 0 6px;
-      font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
     }
 
     .project-action {
@@ -141,32 +143,108 @@
 
     @media (max-width: 600px) {
       html {
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
+        height: 100%;
+        overflow: hidden;
       }
 
       body {
-        height: auto;
-        min-height: 100vh;
-        min-height: 100dvh;
-        overflow-x: hidden;
-        overflow-y: auto;
-        padding: 28px 18px;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        padding: 10px 12px;
       }
 
       main {
         width: min(100%, 440px);
-        height: auto;
-        gap: 32px;
+        height: 100%;
+        gap: clamp(8px, 1.5vh, 16px);
       }
 
       header p {
-        line-height: 1.6;
+        line-height: 1.3;
       }
 
       .project-card {
-        width: min(100%, 340px, calc(100dvh - 200px));
+        width: 100%;
+      }
+
+      .project-area {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(8px, 2vw, 16px);
+      }
+
+      .project-card h2 {
+        margin: 6px 0 4px;
+        font-size: clamp(0.85rem, 3.5vw, 1.2rem);
+      }
+
+      .project-action {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: clamp(12px, 2vw, 24px);
+      }
+
+      header {
+        text-align: left;
+      }
+
+      header p {
+        font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+        line-height: 1.25;
+      }
+
+      header p + p {
+        margin-top: 4px;
+      }
+
+      .project-area {
+        gap: 8px;
+      }
+
+      .project-card {
+        width: min(100%, 300px, calc((100dvh - 56px) / 2));
+        padding: 6px;
+      }
+
+      .project-card h2 {
+        margin: 4px 0;
+        font-size: clamp(0.75rem, 2vw, 1.1rem);
+      }
+
+      .project-action {
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: portrait) {
+      header p {
+        font-size: 0.72rem;
+        line-height: 1.2;
+      }
+
+      header p + p {
+        margin-top: 3px;
+      }
+
+      .project-card {
+        width: min(100%, calc((100dvh - 220px) / 2));
+        padding: 5px;
+      }
+
+      .project-card h2 {
+        margin: 3px 0;
+        font-size: 0.75rem;
+      }
+
+      .project-action {
+        font-size: 0.65rem;
       }
     }
 
@@ -187,10 +265,22 @@
       <p>Thank you for visiting! Feel free to explore, share feedback, or reach out if you’re interested in collaborating.</p>
     </header>
 
-    <section class="project-area" aria-label="Featured project">
+    <section class="project-area" aria-label="Projects">
       <a class="project-card" href="./BillBuddyAI/">
-        <img src="./BillBuddyAI/billbuddyai.png" alt="Bill Buddy AI logo">
+        <img src="./BillBuddyAI/billbuddyai.png" alt="">
         <h2>Bill Buddy AI</h2>
+      </a>
+      <a class="project-card" href="./CGI/Oscilloscope/oscilloscope.html">
+        <img src="./CGI/Oscilloscope.png" alt="">
+        <h2>Oscilloscope</h2>
+      </a>
+      <a class="project-card" href="./CGI/Wheelies/radiovan.html">
+        <img src="./CGI/Wheelies.png" alt="">
+        <h2>Wheelies</h2>
+      </a>
+      <a class="project-card" href="./CGI/Shapes%20%26%20Views/shapes%26views.html">
+        <img src="./CGI/Shapes%26Views.png" alt="">
+        <h2>Shapes &amp; Views</h2>
       </a>
     </section>
   </main>

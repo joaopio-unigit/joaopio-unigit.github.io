@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Computer Graphics Projects</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            height: 100dvh;
+            flex-direction: column;
+            padding: clamp(10px, 2vh, 20px);
+            background-color: black;
+            background-image: url(background.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        h1 {
+            flex: 0 0 auto;
+            margin: 0 0 clamp(8px, 2vh, 18px);
+            font-size: clamp(1.5rem, 5vh, 3.5rem);
+            text-align: center;
+        }
+
+        .flex-container {
+            display: grid;
+            min-height: 0;
+            flex: 1;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(8px, 2vw, 24px);
+        }
+
+        .flex-child {
+            min-width: 0;
+            min-height: 0;
+            position: relative;
+            border: 2px dotted;
+            border-radius: 25px; 
+            border-color: rgb(147, 167, 255);
+            background-color: black;
+        }
+
+        .flex-child h2 {
+            margin: clamp(8px, 2vh, 20px) 4px;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            text-align: center;
+        }
+
+        .center {
+            position: absolute;
+            top: auto;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .goButton{
+            border-radius: 50%;
+            background-color: white;
+            color: black;
+            border: 3px solid grey;
+            transition-duration: 0.25s;
+            font: inherit;
+            font-weight: bolder;
+            padding: 8px 18px;
+        }
+
+        .goButton:hover{
+            background-color: black;
+            color: white;
+        }
+
+        .images{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80%;
+            height: 65%;
+            object-fit: contain;
+            transform: translate(-50%, -50%);
+            border: 3px solid;
+            border-radius: 25px; 
+            border-color: grey;
+        }
+
+        @media (max-width: 600px) and (orientation: portrait) {
+            body {
+                padding: 8px;
+            }
+
+            h1 {
+                margin-bottom: 8px;
+                font-size: clamp(1.2rem, 4vh, 1.8rem);
+            }
+
+            .flex-container {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .flex-child h2 {
+                margin: 4px;
+                font-size: clamp(0.85rem, 3vw, 1.1rem);
+            }
+
+            .images {
+                width: 58%;
+                height: 68%;
+            }
+
+            .center {
+                bottom: 4%;
+            }
+
+            .goButton {
+                padding: 4px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<!--
+THIS CODE HAS BEEN DEVELOPED BY JOAO PIO
+CONTACT ME AT:
+https://www.linkedin.com/in/jpio-eng/
+-->
+<body>
+    <h1>Welcome!!</h1>
+
+    <div class="flex-container">
+        
+        <div class="flex-child">
+            <h2>Oscilloscope</h2>
+            <img class="images" src="Oscilloscope.png" alt="">
+            <a class="center" href="./Oscilloscope/oscilloscope.html">
+                <button class="goButton">Start</button>
+            </a>
+        </div>
+    
+        <div class="flex-child">
+            <h2>Wheelies</h2>
+            <img class="images" src="Wheelies.png" alt="">
+            <a class="center" href="./Wheelies/radiovan.html">
+                <button class="goButton">Start</button>
+            </a>
+        </div>
+
+        <div class="flex-child">
+            <h2>Shapes &amp; Views</h2>
+            <img class="images" src="Shapes&Views.png" alt="">
+            <a class="center" href="./Shapes%20%26%20Views/shapes%26views.html">
+                <button class="goButton">Start</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

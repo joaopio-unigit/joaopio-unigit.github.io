@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oscilloscope</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        height: 100vh;
+        height: 100dvh;
+      }
+
+      .oscilloscope-page {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 8px 42px;
+      }
+
+      #gl-canvas {
+        display: block;
+        width: min(100%, 720px, calc((100dvh - 220px) * 1.5));
+        max-height: calc(100dvh - 220px);
+        flex: 0 1 auto;
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+      }
+
+      .scope-controls {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: clamp(10px, 1.1vw, 14px);
+      }
+
+      .control-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 3px 8px;
+        line-height: 1.2;
+      }
+
+      input[type="range"] {
+        width: clamp(48px, 10vw, 110px);
+      }
+
+      .home-link {
+        position: fixed;
+        right: 8px;
+        bottom: 8px;
+      }
+
+      .home-link input {
+        padding: 3px 6px;
+        font-size: 0.75rem;
+      }
+
+      @media (max-width: 600px) {
+        .scope-controls {
+          font-size: 10px;
+        }
+
+        .control-row {
+          gap: 2px 6px;
+        }
+
+        input[type="range"] {
+          width: min(16vw, 60px);
+        }
+      }
+    </style>
+    <script id="vertex-shader-grid" type="x-shader/x-vertex">
+      attribute vec4 vPosition;
+      void main(){
+          gl_Position = vPosition;
+      }
+    </script>
+   <script id="vertex-shader-wave" type="x-shader/x-vertex">
+    attribute float vTimeSample;
+
+    uniform float time;
+
+    uniform float xFunc;
+    uniform float yFunc;
+
+    uniform float xDisplacement;
+    uniform float yDisplacement;
+
+    uniform float numberOfRows;
+    uniform float numberOfColumns;
+
+    uniform float divVolts;
+    uniform float divSecs;
+    
+    const float PI = 3.1415926;
+
+    //FUNCOES---------------------------------------------------
+    float sinFunc(float t, float phase) { return sin(t * PI * divSecs/2.0 - phase); }
+
+    float cosFunc(float t, float phase) { return cos(t * PI * divSecs/2.0 - phase); }
+
+    float c4(float t, float phase, float time) { 
+      float angVel = 261.63*2.0*PI;                                 
+      return sin((angVel*t*divSecs/2.0) - phase +time);
+    }
+
+    float majorC4(float t, float phase, float time) {
+      float angVelE4 = 329.63*2.0*PI;
+      float angVelG4 = 392.00*2.0*PI;
+
+      return c4(t, phase, time) + sin(angVelE4*t*divSecs/2.0 - phase +time)
+      + sin(angVelG4*t*divSecs/2.0 - phase +time);
+    }
+
+    float f4(float t, float phase, float time) {
+      float angVelF4s = 369.99*2.0*PI;
+      float angVelF4 = 349.23*2.0*PI;
+
+      return sin(angVelF4s*t*divSecs/2.0 - phase +time) + sin(angVelF4*t*divSecs/2.0 - phase +time);
+    }
+
+    float g4(float t, float phase, float time) {
+      float angVel = 392.00*2.0*PI;
+
+      return sin(angVel*t*divSecs/2.0 - phase +time);
+    }
+
+    float b4f5(float t, float phase, float time) {
+      float angVelB4 = 493.88*2.0*PI;
+      float angVelF5 = 698.46*2.0*PI;
+
+      return sin(angVelB4*t*divSecs/2.0 - phase +time) + sin(angVelF5*t*divSecs/2.0 - phase +time);
+    }
+
+    void main(){
+      float x = ((vTimeSample/9999.0)*2.0-1.0);
+      float y = yDisplacement;
+
+      if(yFunc == 0.0){
+        y += c4(x, xDisplacement, time);
+      }
+      if(yFunc == 1.0){
+        y += majorC4(x, xDisplacement, time);
+      }
+      if(yFunc == 2.0){
+        y += f4(x, xDisplacement, time);
+      }
+      if(yFunc == 3.0){
+        y += g4(x, xDisplacement, time);
+      }
+      if(yFunc == 4.0){
+        y += b4f5(x, xDisplacement, time);
+      }
+      
+      if(xFunc == 1.0){
+        x = c4(x, yDisplacement, time)/((numberOfColumns)/2.0)/divVolts;
+      }
+      if(xFunc == 2.0){
+        x = majorC4(x, yDisplacement, time)/((numberOfColumns)/2.0)/divVolts;
+      }
+      if(xFunc == 3.0){
+        x = f4(x, yDisplacement, time)/((numberOfColumns)/2.0)/divVolts;
+      }
+      if(xFunc == 4.0){
+        x = g4(x, yDisplacement, time)/((numberOfColumns)/2.0)/divVolts;
+      }
+      if(xFunc == 5.0){
+        x = b4f5(x, yDisplacement, time)/((numberOfColumns)/2.0)/divVolts;
+      }
+      
+      y = y/((numberOfRows)/2.0) /divVolts;               
+
+      if(yFunc == 5.0){
+        y = ((vTimeSample/9999.0)*2.0-1.0);
+        x += xDisplacement;
+      }
+
+      gl_Position = vec4(x,y,0.0,1.0);
+    }
+    </script>
+    <script id="fragment-shader" type="x-shader/x-fragment">
+      precision mediump float;
+      uniform vec4 fColor;
+      void main() {
+          gl_FragColor = fColor;
+      }
+    </script>
+    <script type="text/javascript" src="webgl-utils.js"></script>
+    <script type="text/javascript" src="initShaders.js"></script>
+    <script type="text/javascript" src="MV.js"></script>
+    <script type="text/javascript" src="oscilloscope.js"></script>
+  </head>
+  <!--
+  THIS CODE HAS BEEN DEVELOPED BY JOAO PIO
+  CONTACT ME AT:
+  jpbp.pio@gmail.com
+  https://www.linkedin.com/in/jpio-eng/
+  -->
+  <body>
+    <main class="oscilloscope-page">
+    <canvas id="gl-canvas" width="720" height="480">
+      Oops... your browser doesn't support the HTML5 canvas element"
+    </canvas>
+    <section class="scope-controls" aria-label="Oscilloscope controls">
+      <div class="control-row">
+      <INPUT TYPE="button" NAME="button3" VALUE="ON/OFF" SIZE=10 OnClick="onOffFunction()">
+        Horizontal Axis:
+        <select id="selectHorizontal">
+          <option value="0">Time</option>
+          <option value="1">C4</option>
+          <option value="2">C4 M</option>
+          <option value="3">F4/F4#</option>
+          <option value="4">G4</option>
+          <option value="5">B4/F5</option>
+        </select>
+        <span id="voltsOutput"></span>
+        Volts/Div:
+        <input type="range" min="0" max="11" value="3.0" step="1" list="steplist" id="voltsListSlider">
+        <span id="secsOutput"></span>
+        Secs/Div:
+        <input type="range" min="0" max="15" value="9.0" step="1" id="secsListSlider">
+      </div>
+      <div class="control-row">
+        Vertical Axis:
+        <select id="select">
+          <option value="0">C4</option>
+          <option value="1">C4 M</option>
+          <option value="2">F4/F4#</option>
+          <option value="3">G4</option>
+          <option value="4">B4/F5</option>
+          <option value="5">Time</option>
+        </select>
+        Horizontal Displacement:
+        <input type="range" min="-100.0" max="100.0" value="0.0" class="slider" id="xSliderOne">
+        Vertical Displacement:
+        <input type="range" min="-100.0" max="100.0" value="0.0" class="slider" id="ySliderOne">
+      </div>
+      <div class="control-row">
+        Extra Vertical Axis:
+        <select id="selectExtra">
+          <option value="0">None</option>
+          <option value="1">C4</option>
+          <option value="2">C4 M</option>
+          <option value="3">F4/F4#</option>
+          <option value="4">G4</option>
+          <option value="5">B4/F5</option>
+        </select>
+        Extra Horizontal Displacement:
+        <input type="range" min="-100.0" max="100.0" value="0.0" class="slider" id="xSliderTwo">
+        Extra Vertical Displacement:
+        <input type="range" min="-100.0" max="100.0" value="0.0" class="slider" id="ySliderTwo">
+      </div>
+    </section>
+    <a class="home-link" href="../../">
+      <INPUT TYPE="button" NAME="buttonC" VALUE="Return to Main Page" SIZE=10>
+    </a>
+    </main>
+  </body>
+</html>
