@@ -24,6 +24,7 @@ window.onload = function init() {
   gl = WebGLUtils.setupWebGL(canvas);
   if (!gl) {
     alert("WebGL isn't available");
+    return;
   }
 
   gl.viewport(0, 0, canvas.width, canvas.height);

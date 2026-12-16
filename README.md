@@ -17,7 +17,7 @@ Here you’ll find my main project **Bill Buddy AI**, along with some of my acad
 
 This project combines automation, natural language processing, and public transparency—making legislative updates more accessible and easier to understand.  
 
-🔗 [Check out Bill Buddy AI in action](https://joaopio-unigit.github.io/)  
+🔗 [Check out Bill Buddy AI in action](https://joaopio-unigit.github.io/BillBuddyAI/)  
 
 ---
 

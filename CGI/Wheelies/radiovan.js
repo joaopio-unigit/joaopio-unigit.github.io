@@ -77,6 +77,10 @@ function multRotationZ(angle) {
 
 function fit_canvas_to_window()
 {
+    if (!canvas || !gl) {
+        return;
+    }
+
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
@@ -99,7 +103,10 @@ https://www.linkedin.com/in/jpio-eng/
 window.onload = function() {
     canvas = document.getElementById('gl-canvas');
     gl = WebGLUtils.setupWebGL(canvas);
-    if(!gl) { alert("WebGL isn't available"); }
+    if(!gl) {
+        alert("WebGL isn't available");
+        return;
+    }
 
     fit_canvas_to_window();
     gl.clearColor(0.0, 0.0, 0.0, 0.85);

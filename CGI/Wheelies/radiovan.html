@@ -1,9 +1,47 @@
 <!DOCTYPE html>
-
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wheelies</title>
-</head>
+<style>
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
 
+    body {
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    #gl-canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .page-actions {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        gap: 8px;
+        z-index: 1;
+    }
+
+    .page-actions input {
+        max-width: 42vw;
+        padding: 6px 10px;
+        font-size: clamp(0.65rem, 1.2vw, 0.9rem);
+    }
+</style>
+</head>
+<body>
 <script id="default-vertex" type="x-shader/x-vertex">
         uniform mat4 mModelView;
         uniform mat4 mProjection;
@@ -49,16 +87,16 @@ jpbp.pio@gmail.com
 https://www.linkedin.com/in/jpio-eng/
 -->
 
-<body style="margin: 0px">
-    <div style="text-align: center">
+    <div>
         <canvas id="gl-canvas" width="600" height="600">
             Ooops! Your browser doen't support WebGL!
         </canvas>
-        <INPUT TYPE="button" VALUE="Controls" OnClick="showControls()" SIZE=10 style="position: absolute;left: 87%; top: 95%">
-        <a class="center" href=https://joaopio-unigit.github.io/cgi>
-            <INPUT TYPE="button" VALUE="Return to Main Page" SIZE=10 style="position: absolute;left:91%; top: 95%">
-        </a>
+        <div class="page-actions">
+            <input type="button" value="Controls" onclick="showControls()">
+            <a href="../../">
+                <input type="button" value="Return to Main Page">
+            </a>
+        </div>
     </div>
 </body>
-
 </html>

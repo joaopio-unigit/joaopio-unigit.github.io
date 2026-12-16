@@ -42,10 +42,6 @@ const BD = 7 * Math.PI/180;
 const AT =  (54+16/60) * Math.PI/180;
 const BT = (23+16/60) * Math.PI/180;
 
-const CANVASWIDTHSUBTRACTOR = 20;
-const CANVASHEIGHTSUBTRACTORWITHLIGHT = 210;
-const CANVASHEIGHTSUBTRACTORWITHOUTLIGHT = 100;
-
 var gl;
 var canvas;
 
@@ -67,11 +63,13 @@ var backFaceCulling;
 var lightMode;                                                                                  //1 -> Pontual      0 -> Direcional
 var lightState;                                                                                 //1 -> Ligada       0 -> Desligada
 
-var canvasHeightSubtractor;
-
 function fit_canvas_to_window() {
-    canvas.width = window.innerWidth - CANVASWIDTHSUBTRACTOR;
-    canvas.height = window.innerHeight - canvasHeightSubtractor;
+    if (!canvas || !gl) {
+        return;
+    }
+
+    canvas.width = Math.max(1, canvas.clientWidth);
+    canvas.height = Math.max(1, canvas.clientHeight);
 
     aspect = canvas.width / canvas.height;
     gl.viewport(0, 0,canvas.width, canvas.height);
@@ -91,10 +89,12 @@ https://www.linkedin.com/in/jpio-eng/
 window.onload = function init() {
     canvas = document.getElementById("gl-canvas");
     gl = WebGLUtils.setupWebGL(canvas);
-    if(!gl) { alert("WebGL isn't available"); }
+    if(!gl) {
+        alert("WebGL isn't available");
+        return;
+    }
 
     // Configure WebGL
-    canvasHeightSubtractor = CANVASHEIGHTSUBTRACTORWITHLIGHT;
     fit_canvas_to_window();
     gl.clearColor(0.0, 0.0, 0.0, 0.8);                                                  
 
@@ -306,12 +306,10 @@ function programEffects() {
                 if(lightState){
                     lightState = 0.0;
                     illuminationDiv.style.display = "none";
-                    canvasHeightSubtractor = CANVASHEIGHTSUBTRACTORWITHOUTLIGHT;
                 }
                 else{
                     lightState = 1.0;
                     illuminationDiv.style.display = "block";
-                    canvasHeightSubtractor = CANVASHEIGHTSUBTRACTORWITHLIGHT;
                 }
                 fit_canvas_to_window();
             break;
